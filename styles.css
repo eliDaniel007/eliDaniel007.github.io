@@ -606,6 +606,31 @@ a:hover {
     left: 0;
 }
 
+/* Photo de distinction */
+.formation-img {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 12px;
+    margin: 1.2rem 0 0.4rem;
+    display: block;
+    border: 1px solid rgba(108, 99, 255, 0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.formation-img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3);
+}
+
+.formation-img-caption {
+    font-size: 0.85rem;
+    color: #F8F8F8;
+    opacity: 0.65;
+    font-style: italic;
+    margin-top: 0.4rem;
+}
+
 /* Styles de base améliorés */
 :root {
     --header-height: 80px;
