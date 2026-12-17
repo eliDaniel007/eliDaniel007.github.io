@@ -208,3 +208,38 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         });
     });
 });
+
+// Modal vidéo (démo) — ouvre la vidéo dans une lightbox au clic sur « Démo (vidéo) »
+(function () {
+    const vModal = document.getElementById('videoModal');
+    if (!vModal) return;
+    const vid = vModal.querySelector('video');
+    const vClose = vModal.querySelector('.close-modal');
+
+    function openVideo(src) {
+        if (vid.getAttribute('src') !== src) vid.setAttribute('src', src);
+        vModal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+        const p = vid.play();
+        if (p && p.catch) p.catch(function () {});
+    }
+    function closeVideo() {
+        vModal.classList.remove('show');
+        document.body.style.overflow = '';
+        vid.pause();
+    }
+
+    document.querySelectorAll('a[data-video]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            e.preventDefault();
+            openVideo(a.getAttribute('data-video'));
+        });
+    });
+    if (vClose) vClose.addEventListener('click', closeVideo);
+    vModal.addEventListener('click', function (e) {
+        if (e.target === vModal) closeVideo();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && vModal.classList.contains('show')) closeVideo();
+    });
+})();
